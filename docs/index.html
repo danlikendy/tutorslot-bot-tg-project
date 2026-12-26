@@ -50,7 +50,7 @@ form{padding:16px}input{height:36px}footer{padding-inline:8px}footer span{margin
 <h2>Test two slots</h2><p>The first lesson starts at minute zero. Move the second start relative to it.</p>
 <form id="lab"><div id="inputs"></div><output aria-live="polite" id="result"></output><button type="reset">Reset inputs</button></form>
 <small>All calculations run in your browser. Inputs stay on this device.</small>
-<h2>Interpretation and limits</h2><p>This local check cannot prevent simultaneous database writes. Concurrent booking and calendar retries need integration tests.</p>
+<h2>Check the default values</h2><p>A lesson from 09:00 to 10:00 and another from 09:45 to 10:30 share 15 minutes. Move the second start to 10:00 and the overlap falls to zero. The first slot excludes its endpoint.</p><h2>Interpretation and limits</h2><p>This local check cannot prevent simultaneous database writes. Concurrent booking and calendar retries need integration tests.</p>
 </main><footer><a href="https://github.com/danlikendy/tutorslot_bot_tg_project#readme">Project README</a><a href="https://github.com/danlikendy/tutorslot_bot_tg_project/blob/main/docs/index.html">Page source</a><span>© 2026 Artem Tsygantsov</span></footer>
 <script>
 const fields=[["First duration",15,120,60,5],["Second starts at",-120,120,45,5],["Second duration",15,120,45,5]];
