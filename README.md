@@ -1,5 +1,9 @@
 # TutorSlot Bot
 
+[Interactive study](https://danlikendy.github.io/tutorslot_bot_tg_project/) · TutorSlot coordinates lesson bookings through Telegram and Google Calendar.
+
+This local check cannot prevent simultaneous database writes. Concurrent booking and calendar retries need integration tests.
+
 Телеграм-бот для записи учеников на занятия и управления расписанием;
 Реализован на **Python 3.11 + aiogram 3 + SQLAlchemy + APScheduler** с интеграцией Google Calendar
 
