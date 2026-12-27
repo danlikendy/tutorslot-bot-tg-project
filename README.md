@@ -1,6 +1,6 @@
 # TutorSlot Bot
 
-[Interactive study](https://danlikendy.github.io/tutorslot_bot_tg_project/) · TutorSlot coordinates lesson bookings through Telegram and Google Calendar.
+[Interactive study](https://danlikendy.github.io/tutorslot-bot-tg-project/) · TutorSlot coordinates lesson bookings through Telegram and Google Calendar.
 
 This local check cannot prevent simultaneous database writes. Concurrent booking and calendar retries need integration tests.
 
@@ -22,8 +22,8 @@ This local check cannot prevent simultaneous database writes. Concurrent booking
 
 1. Клонируем репозиторий:
    ```bash
-   git clone https://github.com/danlikendy/tutorslot_bot_tg_project.git
-   cd tutorslot_bot_tg_project
+   git clone https://github.com/danlikendy/tutorslot-bot-tg-project.git
+   cd tutorslot-bot-tg-project
    ```
 
 2. Создаём окружение и ставим зависимости:
