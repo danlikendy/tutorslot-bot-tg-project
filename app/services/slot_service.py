@@ -28,7 +28,7 @@ def _generate_all_candidates(start: datetime, days: int) -> List[datetime]:
             out.append(datetime.combine(day, time(hour=h, minute=m)))
     return out
 
-async def _occupied_datetimes(session: AsyncSession) -> set[datetime]:
+async def _occupied_datetimes(session: AsyncSession, now: datetime) -> set[datetime]:
     # Получаем занятые слоты из обычных бронирований
     j = join(Slot, Booking, Slot.id == Booking.slot_id)
     res = await session.execute(select(Slot.start_at).select_from(j))
@@ -41,12 +41,11 @@ async def _occupied_datetimes(session: AsyncSession) -> set[datetime]:
     )
     
     # Добавляем все будущие слоты для интервальных занятий
-    now = datetime.now()
     for weekday, time_str in interval_bookings:
         if time_str is None:  # Пропускаем записи без времени
             continue
         # Находим все даты с этим днем недели в ближайшие 14 дней
-        for i in range(14):
+        for i in range(WINDOW_DAYS):
             day = now.date() + timedelta(days=i)
             if day.weekday() == weekday:
                 try:
@@ -65,7 +64,7 @@ class SlotService:
     async def available_days(session: AsyncSession, *, now: datetime | None = None) -> Dict[date, int]:
         now = now or datetime.now()
         candidates = _generate_all_candidates(now, WINDOW_DAYS)
-        busy = await _occupied_datetimes(session)
+        busy = await _occupied_datetimes(session, now)
         free = [dt for dt in candidates if dt not in busy and dt >= now]
         # агрегируем по дню
         counts: Dict[date, int] = {}
@@ -76,8 +75,12 @@ class SlotService:
     @staticmethod
     async def available_times_for_day(session: AsyncSession, target_day: date, *, now: datetime | None = None) -> List[datetime]:
         now = now or datetime.now()
-        day_candidates = [datetime.combine(target_day, time(hour=h, minute=m)) for h, m in zip(WEEKDAY_HOURS, WEEKDAY_MINUTES)]
-        busy = await _occupied_datetimes(session)
+        if not 0 <= (target_day - now.date()).days < WINDOW_DAYS:
+            return []
+        day_candidates = _generate_all_candidates(datetime.combine(target_day, time.min), 1)
+        if not day_candidates:
+            return []
+        busy = await _occupied_datetimes(session, now)
         return [dt for dt in day_candidates if dt not in busy and dt >= now]
 
     @staticmethod
