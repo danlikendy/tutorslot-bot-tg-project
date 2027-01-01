@@ -92,7 +92,8 @@ function render(){
 }
 form.oninput=render
 form.onsubmit=event=>event.preventDefault()
-form.onreset=()=>queueMicrotask(render)
+// Wait until the browser has restored every field's default value.
+form.onreset=()=>setTimeout(render,0)
 form.querySelector('button').onclick=()=>{raw.value="2027-01-04 17:50";render()}
 render()
 </script></body></html>
